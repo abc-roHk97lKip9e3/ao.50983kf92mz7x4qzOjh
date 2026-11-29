@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="winOS">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="styles.css"><title>winOS</title></head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main id="screen"></main>
+<nav id="nav" aria-label="Hauptnavigation">
+<button data-view="day">Tag</button>
+<button id="add" class="plus" aria-label="Neuer Eintrag">+</button>
+<button data-view="cal">Kalender</button><button data-view="prog">Fortschritt</button><button data-view="more">Mehr</button></nav>
+<dialog id="dlg"><form id="form">
+<div class="sh"><b>Neuer Eintrag</b><button type="button" id="x" aria-label="Schließen">Schließen</button></div>
+<div class="seg" id="types"><button type="button" data-t="todo">To-do</button><button type="button" data-t="event">Termin</button><button type="button" data-t="habit">Gewohnheit</button></div>
+<label>Titel<input id="f-title" maxlength="90" required autocomplete="off"></label>
+<label data-t="todo event habit"><span id="l-date">Datum</span><input id="f-date" type="date" required></label>
+<label data-t="todo habit"><span id="l-slot">Zeitpunkt</span><select id="f-slot"><option value="">Ohne Zeit</option><option value="m">Morgens</option><option value="d">Mittags</option><option value="e">Abends</option><option value="t">Uhrzeit</option></select></label>
+<div class="row"><label data-t="event" data-always>Beginn<input id="f-time" type="time"></label><label data-t="event" data-always>Ende (optional)<input id="f-end" type="time"></label></div>
+<label data-t="habit">Wiederholung<select id="f-repeat"><option value="daily">Täglich</option><option value="weekdays">Montag bis Freitag</option><option value="weekly">Wöchentlich (am Wochentag des Beginns)</option></select></label>
+<label data-t="habit">Farbe im Fortschritt<input id="f-hcol" type="color" value="#4d7cff"></label>
+<label data-t="habit" class="fl"><span>Stufen statt Abhaken (z. B. wenig, mittel, viel)</span><input id="f-lv" type="checkbox"></label>
+<div id="lvbox" hidden></div>
+<label data-t="event">Notiz (optional)<input id="f-note" maxlength="140" autocomplete="off"></label>
+<p id="err" role="alert"></p><button class="primary" type="submit">Speichern</button>
+</form></dialog>
+<dialog id="lvd"><div class="sh"><b id="lvT"></b><button type="button" id="lvX">Schließen</button></div><div id="lvB"></div></dialog>
+<script src="logic.js"></script><script src="app.js"></script></body></html>
