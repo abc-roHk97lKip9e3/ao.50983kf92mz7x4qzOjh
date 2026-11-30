@@ -1,5 +1,5 @@
 // winOS PWA: App-Shell und Icons beim Installieren cachen, damit die App offline startet.
-const CACHE_NAME = 'winos-9';
+const CACHE_NAME = 'winos-12';
 const APP_FILES = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const APP_FILES = [
   './manifest.json',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png','./winos-logo-white.png'
 ];
 
 self.addEventListener('install', event => {

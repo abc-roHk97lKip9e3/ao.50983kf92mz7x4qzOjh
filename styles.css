@@ -93,3 +93,40 @@ body.glass .blk,body.glass .pn,body.glass .chip,body.glass nav,body.glass dialog
 body.glass:not(.nob) .blk,body.glass:not(.nob) .pn{border-color:rgba(var(--txrgb),.18);box-shadow:inset 0 1px 0 rgba(var(--txrgb),.12)}
 body.glass nav{border-top-color:rgba(var(--txrgb),.18)}
 body.glass.fields .blk.cur{border-color:var(--ac)}
+
+/* winOS luxury authentication surface */
+.auth{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:auto;padding:32px 26px calc(32px + env(safe-area-inset-bottom));background:#050505;color:#f5f2ec}
+.auth[hidden]{display:none}.auth-inner{width:min(100%,390px);margin:auto}.auth-mark{font-size:clamp(54px,15vw,76px);font-weight:900;letter-spacing:-.105em;line-height:.95;color:#fff}.auth-mark span{font-weight:300;letter-spacing:-.09em}.auth-kicker{font-size:9px;letter-spacing:.28em;color:#9e9689;margin:22px 0 52px}.auth h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(39px,10vw,54px);line-height:1.02;letter-spacing:-.045em;max-width:330px}.auth-intro{color:#aaa49a;font-size:14px;margin:14px 0 34px;line-height:1.6}.auth form label{display:block;color:#b8b1a6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:20px 0 8px}.auth form input{height:56px;background:#111;border:1px solid #34312c;border-radius:2px;color:#fff;font-size:20px;letter-spacing:.22em;padding:12px 15px}.auth form input:focus{border-color:#b8a47b;outline:none;box-shadow:0 0 0 1px #b8a47b}.auth-button{width:100%;height:56px;margin-top:22px;background:#e8e1d4;color:#111;border-radius:2px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.auth-button:disabled{opacity:.5}.auth #authMsg{min-height:20px;color:#e58f82;font-size:13px;margin-top:12px}.auth-foot{font-size:8px;letter-spacing:.18em;color:#716b62;margin-top:54px}.auth-foot span{padding:0 8px;color:#b8a47b}
+/* Optional Apple-inspired translucent interface, selectable in Settings. */
+body.glass .blk,body.glass .pn,body.glass nav,body.glass dialog,body.glass .chip{background-color:rgba(var(--fldrgb),.36);border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+body.glass .it{backdrop-filter:saturate(1.25)}body.glass nav{background:rgba(var(--bgrgb),.52)}body.glass .btn,body.glass input,body.glass select{backdrop-filter:blur(16px);background-color:rgba(var(--fldrgb),.45)}
+@supports not ((backdrop-filter:blur(1px))){body.glass .blk,body.glass .pn,body.glass nav{background-color:rgba(var(--bgrgb),.92)}}
+
+/* Exact supplied winOS mark, recolored white for the lock screen and home-screen icon. */
+.auth{background:var(--auth-bg,#050505);color:var(--auth-text,#f5f2ec)}
+.auth-logo{display:block;width:min(100%,290px);height:auto;max-height:112px;object-fit:contain;object-position:left center;margin:0 0 8px}
+.auth .auth-kicker{color:var(--auth-muted,#aaa49a)}
+.auth h1{color:var(--auth-text,#f5f2ec)}
+.auth .auth-intro,.auth form label{color:var(--auth-muted,#aaa49a)}
+.auth form input{border-color:color-mix(in srgb,var(--auth-muted,#aaa49a) 28%,transparent)}
+.auth form input:focus{border-color:var(--auth-accent,#c6ad7c);box-shadow:0 0 0 1px var(--auth-accent,#c6ad7c)}
+.auth-button{background:var(--auth-button,#e8e1d4);color:var(--auth-button-text,#111)}
+.auth-foot{color:var(--auth-muted,#aaa49a)}.auth-foot span{color:var(--auth-accent,#c6ad7c)}
+body:not(.auth-serif) .auth h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;font-weight:650;letter-spacing:-.055em}
+.clock-footer{position:fixed;z-index:5;left:0;right:0;bottom:calc(var(--nh,56px) + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 12px;background:rgba(var(--bgrgb),.72);color:var(--mu);font-size:10px;letter-spacing:.04em;font-variant-numeric:tabular-nums;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:none}
+.clock-footer[hidden]{display:none}.daily-quote{margin:28px 0 12px;color:var(--mu);font-family:Georgia,serif;font-size:15px;font-style:italic;text-align:center}
+/* More complete Apple-inspired visual language: layered materials, native-feeling controls, restrained motion. */
+body.apple{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;letter-spacing:-.012em}
+body.apple h1{font-weight:750;letter-spacing:-.055em}
+body.apple .blk,body.apple .pn{border-radius:calc(var(--r) + 10px);border:1px solid rgba(255,255,255,.11);background:rgba(var(--fldrgb),.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.08)}
+body.apple .blk.cur{border-color:color-mix(in srgb,var(--ac) 68%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px color-mix(in srgb,var(--ac) 16%,transparent)}
+body.apple nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:0 7px;background:rgba(var(--bgrgb),.62);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+body.apple nav .plus{border-radius:18px;background:var(--ac);color:white}
+body.apple .chip,body.apple .btn,body.apple input,body.apple select{border-radius:16px}
+body.apple .it{min-height:56px}
+body.apple .ck i{border-radius:8px}
+body.apple dialog{border-radius:26px 26px 0 0;border:1px solid rgba(255,255,255,.14);background:rgba(var(--bgrgb),.82);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5)}
+body.apple .primary{border-radius:16px}
+body.apple .clock-footer{bottom:calc(var(--nh,56px) + 14px + env(safe-area-inset-bottom));background:transparent;backdrop-filter:none}
+body.focus-mode main{max-width:500px}body.focus-mode nav{opacity:.55}body.focus-mode nav:focus-within{opacity:1}
+@media(prefers-reduced-motion:no-preference){body.apple .blk,body.apple .pn,body.apple button{transition:background-color .2s ease,border-color .2s ease,transform .2s ease}body.apple button:active{transform:scale(.985)}}
