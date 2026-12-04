@@ -1,0 +1,5 @@
+Schrift für das Design "Frosted Glass" (optional)
+1. Manrope (kostenlos, Open Font License) von fonts.google.com/specimen/Manrope herunterladen.
+2. Die variable Schriftdatei als WOFF2 in diesen Ordner legen und genau so benennen: Manrope-Variable.woff2
+3. Ohne diese Datei nutzt die App automatisch die Systemschrift (SF Pro auf dem iPhone).
+Die Datei liegt dann bei dir im Projekt, es werden keine Anfragen an Google gesendet.

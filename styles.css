@@ -135,3 +135,33 @@ body.look-g button:active{transform:scale(.98)}
 .it{grid-template-columns:44px 1fr auto auto}.it>span:not(.tm){display:none}
 .del{grid-column:4;grid-row:1;font-size:22px;line-height:1;min-width:36px;opacity:.7}
 .step button{font-size:28px}
+
+/* ===== Erstellen-Formular: feste Höhe, scrollender Inhalt, fester Speichern-Knopf ===== */
+#dlg[open],#bkd[open]{display:flex;flex-direction:column}
+#dlg{height:min(88dvh,680px)}#bkd{height:min(92dvh,780px)}
+#form{display:flex;flex-direction:column;min-height:0;flex:1}
+.fb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 8px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.ff{padding-top:12px}.hint{color:var(--mu);font-size:13px;min-height:20px;margin:-4px 2px 12px}
+.sh b{font-size:18px;letter-spacing:-.02em}.sh button{width:36px;height:36px;border-radius:50%;font-size:16px}
+#bkd .it{min-height:64px}#bkd .it .t{font-size:1.1em}#bkd h1{font-size:36px}
+.bh[data-open]{cursor:pointer}.bh[data-open] span:after{content:" ›";color:var(--mu)}
+nav button{min-width:0;padding:0 2px;white-space:nowrap}
+/* ===== Startseite, Seiten, Widgets ===== */
+.hw{margin-bottom:18px}.qa{display:flex;gap:8px;flex-wrap:wrap}.nx2{font-size:20px;font-weight:600;margin-top:6px}.cdn{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.btn.pri{background:var(--acd);color:var(--acdt);border-color:transparent;font-weight:700}
+body.look-g .btn.pri,body.look-2 .btn.pri{background:var(--acd);color:var(--acdt)}
+.wk{display:flex;gap:6px}.wk>div{flex:1;text-align:center}.wb{height:48px;background:rgba(var(--txrgb),.08);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;margin-bottom:4px}.wb i{display:block;width:100%;background:var(--ac)}.wk small{font-size:11px;color:var(--mu)}
+.tmr{font-size:64px;font-weight:700;text-align:center;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:6px 0 14px}
+.pa{display:flex;gap:8px;margin-bottom:8px}.pa input{flex:1}.wc{display:inline-flex;align-items:center;gap:6px}.wc label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+/* ===== Design "winOS 2" (blau, Karten) ===== */
+body.look-2{font-family:"DM Sans","Manrope",-apple-system,system-ui,sans-serif}
+body.look-2 h1,body.look-2 .bh h2,body.look-2 .big{font-family:"Manrope","DM Sans",-apple-system,sans-serif;font-weight:700;letter-spacing:-.04em}
+body.look-2 .it{background:rgba(var(--txrgb),.045);border:1px solid var(--ln);border-radius:13px;margin:7px 0;min-height:50px;padding-right:6px}
+body.look-2 nav button.on{box-shadow:none;color:var(--ac)}
+body.look-2 nav .plus{background:var(--ac);color:var(--acdt);border-radius:15px;margin-top:-14px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+body.look-2 .seg .on,body.look-2 .chip.on{background:var(--ac);color:var(--acdt);border-color:var(--ac)}
+body.look-2 .primary{background:var(--ac);color:var(--acdt);border-radius:var(--r)}
+
+.qa.hw{flex-wrap:nowrap}.qa.hw .btn{flex:1;padding:10px 4px;white-space:nowrap;text-align:center}
+nav button{flex:1 1 0;overflow:hidden;text-overflow:ellipsis}
+nav button{letter-spacing:-.02em}nav .plus{flex:0 0 50px}body.look-g nav .plus{flex:0 0 48px;margin:0 2px}body.look-g nav{padding:5px 4px;gap:0}

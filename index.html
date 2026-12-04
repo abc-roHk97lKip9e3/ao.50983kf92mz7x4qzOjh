@@ -9,13 +9,15 @@
 <div id="bg" aria-hidden="true"></div>
 <main id="screen"></main>
 <nav id="nav" aria-label="Hauptnavigation">
-<button data-view="day">Tag</button>
+<button data-view="home">Start</button><button data-view="day">Tag</button>
 <button id="add" class="plus" aria-label="Neuer Eintrag">+</button>
 <button data-view="cal">Kalender</button><button data-view="prog">Fortschritt</button><button data-view="more">Mehr</button></nav>
 <dialog id="dlg"><form id="form">
-<div class="sh"><b>Neuer Eintrag</b><button type="button" id="x" aria-label="Schließen">Schließen</button></div>
+<div class="sh"><b>Neuer Eintrag</b><button type="button" id="x" aria-label="Schließen">✕</button></div>
 <div class="seg" id="types"><button type="button" data-t="todo">To-do</button><button type="button" data-t="event">Termin</button><button type="button" data-t="habit">Gewohnheit</button></div>
-<label>Titel<input id="f-title" maxlength="90" required autocomplete="off"></label>
+<p class="hint" id="hint"></p>
+<div class="fb">
+<label>Titel<input id="f-title" maxlength="90" required autocomplete="off" enterkeyhint="done"></label>
 <label data-t="todo event habit"><span id="l-date">Datum</span><input id="f-date" type="date" required></label>
 <label data-t="todo habit"><span id="l-slot">Zeitpunkt</span><select id="f-slot"><option value="">Ohne Zeit</option><option value="m">Morgens</option><option value="d">Mittags</option><option value="e">Abends</option><option value="t">Uhrzeit</option></select></label>
 <div class="row"><label data-t="event" data-always>Beginn<input id="f-time" type="time"></label><label data-t="event" data-always>Ende (optional)<input id="f-end" type="time"></label></div>
@@ -24,7 +26,9 @@
 <label data-t="habit" class="fl"><span>Stufen statt Abhaken (z. B. wenig, mittel, viel)</span><input id="f-lv" type="checkbox"></label>
 <div id="lvbox" hidden></div>
 <label data-t="event">Notiz (optional)<input id="f-note" maxlength="140" autocomplete="off"></label>
-<p id="err" role="alert"></p><button class="primary" type="submit">Speichern</button>
+<p id="err" role="alert"></p></div>
+<div class="ff"><button class="primary" type="submit">Speichern</button></div>
 </form></dialog>
-<dialog id="lvd"><div class="sh"><b id="lvT"></b><button type="button" id="lvX">Schließen</button></div><div id="lvB"></div></dialog>
+<dialog id="lvd"><div class="sh"><b id="lvT"></b><button type="button" id="lvX" aria-label="Schließen">✕</button></div><div id="lvB"></div></dialog>
+<dialog id="bkd"><div class="sh"><b id="bkT"></b><button type="button" id="bkX" aria-label="Schließen">✕</button></div><div id="bkB" class="fb"></div><div class="ff"><button class="primary" type="button" id="bkAdd">Hinzufügen</button></div></dialog>
 <script src="logic.js"></script><script src="app.js"></script></body></html>
