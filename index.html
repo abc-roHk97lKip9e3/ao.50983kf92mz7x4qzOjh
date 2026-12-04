@@ -3,26 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="winOS">
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-180.png">
-<link rel="stylesheet" href="./styles.css"><title>winOS</title></head>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="styles.css"><title>winOS</title></head>
 <body>
 <div id="bg" aria-hidden="true"></div>
-<section id="auth" class="auth" hidden>
- <div class="auth-inner"><img class="auth-logo" src="./winos-logo-white.png" alt="winOS"><div class="auth-kicker">PERSONAL OPERATING SPACE</div>
- <h1 id="authTitle">A private space.</h1><p id="authIntro" class="auth-intro"></p>
- <form id="authForm" data-mode="setup" autocomplete="off">
-  <div id="activationWrap"><label for="authSecret">Einrichtungspasswort</label><input id="authSecret" type="password" autocomplete="off" required></div>
-  <div id="pinWrap" hidden><label for="authPin">Dein 5-stelliger PIN</label><input id="authPin" type="password" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="one-time-code"></div>
-  <div id="pinConfirmWrap" hidden><label for="authPin2">PIN bestätigen</label><input id="authPin2" type="password" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="off"></div>
-  <p id="authMsg" role="alert"></p><button id="authSubmit" class="auth-button" type="submit">Weiter</button>
- </form><div class="auth-foot">PRIVATE BY DESIGN <span>•</span> STORED ON THIS DEVICE</div></div>
-</section>
 <main id="screen"></main>
 <nav id="nav" aria-label="Hauptnavigation">
 <button data-view="day">Tag</button>
 <button id="add" class="plus" aria-label="Neuer Eintrag">+</button>
 <button data-view="cal">Kalender</button><button data-view="prog">Fortschritt</button><button data-view="more">Mehr</button></nav>
-<div id="clockFooter" class="clock-footer" aria-live="off"><span id="clockDate"></span><span id="clockTime"></span></div>
 <dialog id="dlg"><form id="form">
 <div class="sh"><b>Neuer Eintrag</b><button type="button" id="x" aria-label="Schließen">Schließen</button></div>
 <div class="seg" id="types"><button type="button" data-t="todo">To-do</button><button type="button" data-t="event">Termin</button><button type="button" data-t="habit">Gewohnheit</button></div>
@@ -38,4 +27,4 @@
 <p id="err" role="alert"></p><button class="primary" type="submit">Speichern</button>
 </form></dialog>
 <dialog id="lvd"><div class="sh"><b id="lvT"></b><button type="button" id="lvX">Schließen</button></div><div id="lvB"></div></dialog>
-<script src="./logic.js"></script><script src="./app.js"></script></body></html>
+<script src="logic.js"></script><script src="app.js"></script></body></html>
